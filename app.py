@@ -13,7 +13,7 @@ import streamlit as st
 from rag import load_text_file, load_pdf, split_documents, build_vectorstore, answer
 
 st.set_page_config(page_title="RAG 文档问答助手", page_icon="📚")
-st.title("📚 基于 RAG 的中文文档问答助手")
+st.title("🤖 AI 知识库助手")
 st.caption("上传文档，然后针对内容提问，答案会标注引用来源。")
 
 # ---------- 侧边栏：上传文档 ----------
@@ -42,7 +42,7 @@ with st.sidebar:
 
 # ---------- 主区：提问 ----------
 st.header("第二步：提问")
-question = st.text_input("输入你的问题", placeholder="例如：年假有几天？")
+question = st.text_input("输入你的问题", placeholder="例如：报销流程是什么？")
 
 if question:
     if "vectorstore" not in st.session_state:
