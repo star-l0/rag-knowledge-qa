@@ -42,16 +42,28 @@ with st.sidebar:
 
 # ---------- 主区：提问 ----------
 st.header("第二步：提问")
+# 初始化对话历史（储物柜里没有就建一个空列表）
+if "messages" not in st.session_state:
+    st.session_state["messages"] = []
+
 question = st.text_input("输入你的问题", placeholder="例如：报销流程是什么？")
 
 if question:
     if "vectorstore" not in st.session_state:
         st.warning("请先在左侧上传文档")
     else:
-        answer_text, sources = answer(question, st.session_state["vectorstore"])
+        answer_text, sources = answer(
+            question, 
+            st.session_state["vectorstore"],
+            history=st.session_state["messages"],)
 
-        st.markdown("### 回答")
-        st.write(answer_text)
+        st.session_state["messages"].append((question,answer_text))
+        
+        # 显示所有历史对话（像聊天一样）
+        for q, a in st.session_state["messages"]:
+            st.markdown(f"**你：** {q}")
+            st.markdown(f"**AI：** {a}")
+            st.divider()
 
         st.markdown("### 参考来源")
         for i, doc in enumerate(sources, 1):
