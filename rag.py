@@ -49,7 +49,7 @@ def load_pdf(path: str) -> list[Document]:
 
 
 # ---------------- ② 切块 ----------------
-def split_documents(docs: list[Document], chunk_size: int = 200, chunk_overlap: int = 30) -> list[Document]:
+def split_documents(docs: list[Document], chunk_size: int = 100, chunk_overlap: int = 30) -> list[Document]:
     """把长文档切成小段。chunk_size=每段最多多少字；chunk_overlap=相邻两段重叠多少字"""
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
