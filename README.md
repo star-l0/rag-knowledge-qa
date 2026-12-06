@@ -2,7 +2,7 @@
 
 基于 RAG（检索增强生成）的中文文档知识库问答助手。
 
-上传 PDF / TXT / Markdown 文档后，即可针对文档内容提问。答案会**标注引用来源**（可追溯、抑制幻觉），并支持**多轮对话**。
+上传 PDF / TXT / Markdown 文档后，即可针对文档内容提问。答案会**标注引用来源**（可追溯、抑制幻觉）。
 
 ## 技术栈
 
@@ -16,12 +16,16 @@
 
 ## 快速开始
 
-（待补充）
+1. 克隆仓库：`git clone https://github.com/star-l0/rag-knowledge-qa.git`
+2. 安装依赖：`pip install -r requirements.txt`
+3. 配置密钥：复制 `.env.example` 为 `.env`，填入 DeepSeek 和硅基流动的 API Key
+4. 启动：`streamlit run app.py`
 
 ## 开发进度
 
-- [x] 环境搭建
-- [ ] 基础 RAG 问答
-- [ ] 引用溯源
+
+- [x] 基础 RAG 问答
+- [x] 引用溯源（答案标注来源）
+- [x] 网页界面
 - [ ] 多轮对话
 - [ ] Agent 扩展
